@@ -15,7 +15,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import "../assets/styles/includes/variables";
+@use "../assets/styles/includes/variables" as *;
 
 .loader {
   display: inline-block;

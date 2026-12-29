@@ -2,18 +2,18 @@
   .page-wrapper
     .content-wrapper
       section.section-wrapper
-        Header
+        PageHeader
       section.section-wrapper
         Graph
 </template>
 
 <script>
-import Header from './Header';
-import Graph from './Graph';
+import PageHeader from './Header.vue';
+import Graph from './Graph.vue';
 
 export default {
   name: 'PageComponent',
-  components: { Header, Graph }
+  components: { PageHeader, Graph }
 }
 </script>
 

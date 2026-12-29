@@ -10,7 +10,7 @@
       span  Select a set from the options below to update the chart with a new data set. You can also select a chart type to visualize the data differently.
     p
       strong The Data:
-      span  The data that is visualized is the <pre>types</pre> property from each <pre>card</pre> object from a set. Data is provided by <a href="https://mtgjson.com" target="_blank">MTGJSON.com</a>.
+      span  The data that is visualized is the <code>types</code> property from each <code>card</code> object from a set. Data is provided by <a href="https://mtgjson.com" target="_blank">MTGJSON.com</a>.
 
 </template>
 
@@ -21,7 +21,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '../assets/styles/includes/variables';
+@use '../assets/styles/includes/variables' as *;
 
 .graph {
   &-header {

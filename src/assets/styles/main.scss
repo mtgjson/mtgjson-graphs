@@ -1,6 +1,6 @@
-@import './globals/fonts';
-@import './globals/reset';
-@import './includes/variables';
+@use './globals/fonts';
+@use './globals/reset';
+@use './includes/variables' as *;
 
 body {
   font-family: $font-stack;
@@ -16,7 +16,7 @@ body {
   padding-right: 20px;
 }
 
-pre {
+code {
 	font-family: monospace, 'Courier', sans-serif;
 	background-color: $copy-color;
 	display: inline-block;
