@@ -25,13 +25,13 @@
 </template>
 
 <script>
+import { markRaw } from 'vue';
 import { generatePieChart } from '../helpers.js';
-import Loader from './Loader';
-import Header from './Header';
+import Loader from './Loader.vue';
 
 export default {
   name: 'GraphComponent',
-  components: { Loader, Header },
+  components: { Loader },
   data() {
     return {
       graphRef: undefined,
@@ -113,7 +113,7 @@ export default {
         // Bad fetch, reset the loader
         await this.$store.dispatch('UPDATE_LOADER', false);
 
-        throw new Error(err);
+        throw new Error(err, { cause: err });
       }
     },
     async calculateGraphData(setCards) {
@@ -144,7 +144,8 @@ export default {
           this.chartData = null;
         }
         // Make a new chart
-        this.chartData = await generatePieChart(this.graphData, this.selectedChart, this.colorSeed);
+        // markRaw: Chart.js instances break when wrapped in a Vue 3 proxy
+        this.chartData = markRaw(generatePieChart(this.graphData, this.selectedChart, this.colorSeed));
         // Hide the loader
         this.$store.dispatch('UPDATE_LOADER', false);
       }
@@ -154,7 +155,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import '../assets/styles/includes/variables';
+@use '../assets/styles/includes/variables' as *;
 
 .graph {
   position: relative;

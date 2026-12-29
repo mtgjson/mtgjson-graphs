@@ -1,11 +1,6 @@
-import Vue from 'vue'
-import App from './App.vue'
+import { createApp } from 'vue';
+import App from './App.vue';
 
 import { store } from './store';
 
-Vue.config.productionTip = true
-
-new Vue({
-  store,
-  render: h => h(App),
-}).$mount('#app')
+createApp(App).use(store).mount('#app');

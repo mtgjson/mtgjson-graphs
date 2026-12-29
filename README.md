@@ -4,6 +4,8 @@ This Vue/Chart.js-based data visualization fetches Magic: The Gathering JSON dat
 
 ## Project setup
 
+Requires Node.js 22.13 or newer.
+
 ```sh
 npm install
 ```
@@ -28,4 +30,4 @@ npm run lint
 
 ### Customize configuration
 
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See [Configuration Reference](https://vite.dev/config/).
